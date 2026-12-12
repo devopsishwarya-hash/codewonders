@@ -1,0 +1,48 @@
+# ==============================================================================
+# .gitignore - Tells Git which files and folders should NOT be uploaded to GitHub
+# ==============================================================================
+
+# Python virtual environment (each developer creates their own .venv locally)
+.venv/
+venv/
+env/
+
+# Python compiled bytecode and cache folders
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variable files containing real secrets or database passwords
+# IMPORTANT: Never commit .env! Only commit .env.example with placeholders.
+.env
+.env.local
+.env.*.local
+
+# Local SQLite database files (student/trainer local test data)
+*.db
+*.sqlite
+*.sqlite3
+data/
+
+# Downloaded TLS/SSL certificate files if stored locally (e.g., TiDB CA cert)
+*.pem
+*.crt
+
+# Testing and coverage temporary folders
+.pytest_cache/
+.coverage
+htmlcov/
+
+# VS Code personal workspace settings (optional; keep .vscode ignored)
+.vscode/
+
+# Operating system temporary files (Windows / macOS)
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Flet build / temporary outputs
+build/
+dist/
+*.egg-info/
+

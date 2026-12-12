@@ -1,0 +1,36 @@
+# ==============================================================================
+# render.yaml - Render Cloud Hosting Configuration (Blueprint)
+# ==============================================================================
+# Render can read this file automatically, or you can enter these exact settings
+# manually in the Render Web Service dashboard:
+#   - Runtime: Python 3
+#   - Build Command: pip install -r requirements.txt
+#   - Start Command: uvicorn app:app --host 0.0.0.0 --port $PORT
+# ==============================================================================
+
+services:
+  - type: web
+    name: codewonders-campus-helpdesk
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DB_BACKEND
+        value: tidb
+      - key: TIDB_PORT
+        value: "4000"
+      - key: TIDB_DATABASE
+        value: campus_helpdesk
+      - key: TIDB_SSL_VERIFY_CERT
+        value: "true"
+      # Fill these secrets directly in the Render Dashboard (never commit them!):
+      - key: TIDB_HOST
+        sync: false
+      - key: TIDB_USER
+        sync: false
+      - key: TIDB_PASSWORD
+        sync: false
+

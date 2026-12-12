@@ -1,0 +1,19 @@
+# ==============================================================================
+# requirements.txt - Python Packages Required to Run Campus Helpdesk
+# ==============================================================================
+# Install all packages inside your virtual environment using:
+#     pip install -r requirements.txt
+# ==============================================================================
+
+# Flet framework with web server support (includes FastAPI, Uvicorn, WebSockets)
+flet[web]==1.1.4
+
+# Pure-Python MySQL-compatible driver with RSA/cryptography support for TiDB Cloud
+PyMySQL[rsa]==1.2.4
+
+# Loads environment variables from a local .env file during development
+python-dotenv==1.2.4
+
+# Automated testing framework for unit and integration tests
+pytest==9.2.0
+
