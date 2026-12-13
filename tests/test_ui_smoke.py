@@ -123,3 +123,4 @@ def test_ui_views_build_without_errors(tmp_path: Path) -> None:
 
     avatar = build_developer_avatar()
     assert isinstance(avatar, ft.Control)
+

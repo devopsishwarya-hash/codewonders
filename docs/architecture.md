@@ -50,3 +50,4 @@ The architecture is ready for authentication without major rewrites:
 - Add a `users` table in `schema_sqlite.sql` and `schema_tidb.sql`, plus an optional `user_id` foreign key on `service_requests`.
 - Add `services/auth_service.py` using a proven password hashing library (such as `argon2-cffi` or `bcrypt`).
 - Store the logged-in `user_id` inside Flet's server-side `page.session.store` and filter `list_requests(user_id=...)`.
+

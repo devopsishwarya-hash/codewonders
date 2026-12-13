@@ -79,3 +79,4 @@ Study and run every script inside `learning_examples/dsa/`:
 ## 8. How to Explain This Project in an Interview (30-Second Pitch)
 
 > *"I built a browser-based Campus Service Request & Helpdesk Management System in Python using Flet for the UI and a three-layer architecture. I applied the Repository Pattern so the exact same business logic and UI run locally on SQLite during development and deploy to Render connected to TiDB Cloud (MySQL-compatible) over TLS using parameterized SQL queries. Alongside full CRUD, search/filtering, and live dashboard aggregations using dictionaries and queues, I built 11 runnable DSA learning modules and automated `pytest` tests covering validation, persistence, and error handling."*
+

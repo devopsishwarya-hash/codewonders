@@ -46,3 +46,4 @@ Never build SQL by gluing user text directly into a string (such as `f"WHERE tit
 
 - **Local (`DB_BACKEND=sqlite`)**: Data is saved to `C:\CodeWonders\CampusHelpdesk\data\campus_helpdesk.db`. No internet or cloud account needed.
 - **Cloud (`DB_BACKEND=tidb`)**: Data is saved in TiDB Cloud over an encrypted TLS/SSL connection (`port 4000`, verified with `certifi` or a downloaded CA `.pem` file).
+

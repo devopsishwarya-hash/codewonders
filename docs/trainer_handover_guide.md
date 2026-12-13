@@ -60,3 +60,4 @@ python app.py
 - **Live TiDB Cloud & Render Deployment**: Deferred until the trainer creates the TiDB Cloud Serverless cluster, GitHub repository, and Render Web Service (follow `docs/deployment_guide.md`).
 - **Session Welcome Popup Scope**: Flet's `page.session.store` is scoped to a single browser WebSocket session, so opening a new tab or pressing `F5` starts a fresh Flet session and shows the welcome popup again (switching between tabs inside the app does *not* re-open it).
 - **Single-User Design**: Login is intentionally omitted until the 3 Reserve Days (`docs/deployment_guide.md`, Step 5).
+

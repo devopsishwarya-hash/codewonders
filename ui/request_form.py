@@ -208,12 +208,10 @@ def build_request_form_view(
             error_banner,
             title_field,
             ft.Row(
-                wrap=True,
                 spacing=14,
                 controls=[category_dropdown, priority_dropdown, status_dropdown],
             ),
             ft.Row(
-                wrap=True,
                 spacing=14,
                 controls=[requester_field, contact_field],
             ),

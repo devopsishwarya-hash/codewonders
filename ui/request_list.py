@@ -359,7 +359,6 @@ def build_request_list_view(
         spacing=12,
         controls=[
             ft.Row(
-                wrap=True,
                 spacing=12,
                 vertical_alignment=ft.CrossAxisAlignment.CENTER,
                 controls=[

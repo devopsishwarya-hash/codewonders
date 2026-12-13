@@ -65,7 +65,6 @@ def build_about_view(page: ft.Page, db_connected: bool) -> ft.Control:
             controls=[
                 ft.Row(
                     spacing=20,
-                    wrap=True,
                     vertical_alignment=ft.CrossAxisAlignment.CENTER,
                     controls=[
                         build_developer_avatar(size=120),

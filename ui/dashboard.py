@@ -104,9 +104,7 @@ def build_dashboard_view(
     # 1. Top KPI Summary Cards (All values calculated from real DB rows)
     # ------------------------------------------------------------------
     kpi_row = ft.Row(
-        wrap=True,
         spacing=14,
-        run_spacing=14,
         controls=[
             build_stat_card(
                 title="Total Requests",
@@ -220,9 +218,7 @@ def build_dashboard_view(
     )
 
     breakdown_row = ft.Row(
-        wrap=True,
         spacing=16,
-        run_spacing=16,
         vertical_alignment=ft.CrossAxisAlignment.START,
         controls=[status_card, priority_card, category_card],
     )
@@ -364,7 +360,6 @@ def build_dashboard_view(
         title="Educational DSA Live Corner",
         subtitle="Real-time demonstration of Queue (FIFO) and Stack (LIFO) inside the app",
         body=ft.Row(
-            wrap=True,
             spacing=16,
             controls=[
                 ft.Container(

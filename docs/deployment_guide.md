@@ -90,3 +90,4 @@ Do **not** add login until the mandatory single-user deployment above is verifie
 - **Reserve Day 1 (Auth Foundation)**: Add `users` table (`id`, `full_name`, `email`, `password_hash`, `created_at`), install `argon2-cffi` (or `bcrypt`), build login/signup UI form and `services/auth_service.py`, store `user_id` in `page.session.store`, add Logout button.
 - **Reserve Day 2 (Per-User Data Isolation)**: Add `user_id` foreign key to `service_requests`, update `create_request` and `list_requests` to scope tickets to the logged-in user.
 - **Reserve Day 3 (Security & QA)**: Verify zero plain-text passwords, test invalid logins, verify unauthorized users cannot read/edit/delete another user's tickets, re-deploy and test on Render + TiDB.
+

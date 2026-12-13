@@ -258,19 +258,6 @@ class HelpdeskAppShell:
                         spacing=2,
                         controls=[self.header_title, self.header_subtitle],
                     ),
-                    ft.Row(
-                        spacing=10,
-                        controls=[
-                            db_badge,
-                            ft.FilledButton(
-                                content="New Request",
-                                icon=ft.Icons.ADD_ROUNDED,
-                                bgcolor=ACCENT_ORANGE,
-                                color="#FFFFFF",
-                                on_click=lambda _: self.navigate_to(2),
-                            ),
-                        ],
-                    ),
                 ],
             ),
         )
