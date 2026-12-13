@@ -69,13 +69,13 @@ class HelpdeskAppShell:
 
         self.header_title = ft.Text(
             TAB_TITLES[0][0],
-            size=22,
+            size=18,
             weight=ft.FontWeight.BOLD,
             color=TEXT_PRIMARY,
         )
         self.header_subtitle = ft.Text(
             TAB_TITLES[0][1],
-            size=13,
+            size=12,
             color=TEXT_MUTED,
         )
         self.content_area = ft.Container(expand=True, padding=20)
@@ -83,7 +83,7 @@ class HelpdeskAppShell:
         self.nav_rail = ft.NavigationRail(
             selected_index=0,
             label_type=ft.NavigationRailLabelType.ALL,
-            min_width=88,
+            min_width=96,
             min_extended_width=200,
             bgcolor=BG_CARD,
             destinations=[
@@ -232,6 +232,7 @@ class HelpdeskAppShell:
         )
 
         sidebar = ft.Container(
+            width=96,
             bgcolor=BG_CARD,
             border=ft.Border.only(right=ft.BorderSide(1, BORDER_SUBTLE)),
             content=ft.Column(
@@ -248,11 +249,10 @@ class HelpdeskAppShell:
         top_bar = ft.Container(
             bgcolor=BG_CARD,
             border=ft.Border.only(bottom=ft.BorderSide(1, BORDER_SUBTLE)),
-            padding=ft.Padding.symmetric(horizontal=24, vertical=14),
+            padding=ft.Padding.symmetric(horizontal=24, vertical=6),
             content=ft.Row(
                 alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
                 vertical_alignment=ft.CrossAxisAlignment.CENTER,
-                wrap=True,
                 controls=[
                     ft.Column(
                         spacing=2,
@@ -285,6 +285,7 @@ class HelpdeskAppShell:
             content=ft.Column(
                 spacing=0,
                 expand=True,
+                horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
                 controls=main_column_controls,
             ),
         )

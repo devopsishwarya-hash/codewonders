@@ -104,7 +104,7 @@ def build_dashboard_view(
     # 1. Top KPI Summary Cards (All values calculated from real DB rows)
     # ------------------------------------------------------------------
     kpi_row = ft.Row(
-        spacing=14,
+        spacing=12,
         controls=[
             build_stat_card(
                 title="Total Requests",
@@ -157,9 +157,9 @@ def build_dashboard_view(
         min_width=280,
         content=build_section_card(
             title="Requests by Status",
-            subtitle="Calculated via Dictionary aggregation",
+            subtitle="",
             body=ft.Column(
-                spacing=12,
+                spacing=8,
                 controls=[
                     build_summary_bar_row(
                         label=status_name,
@@ -178,9 +178,9 @@ def build_dashboard_view(
         min_width=280,
         content=build_section_card(
             title="Requests by Priority",
-            subtitle="Urgency distribution across campus",
+            subtitle="",
             body=ft.Column(
-                spacing=12,
+                spacing=8,
                 controls=[
                     build_summary_bar_row(
                         label=prio_name,
@@ -199,9 +199,9 @@ def build_dashboard_view(
         min_width=300,
         content=build_section_card(
             title="Requests by Category",
-            subtitle="Workload across campus departments",
+            subtitle="",
             body=ft.Column(
-                spacing=10,
+                spacing=8,
                 controls=[
                     build_summary_bar_row(
                         label=cat_name,
@@ -218,7 +218,7 @@ def build_dashboard_view(
     )
 
     breakdown_row = ft.Row(
-        spacing=16,
+        spacing=14,
         vertical_alignment=ft.CrossAxisAlignment.START,
         controls=[status_card, priority_card, category_card],
     )
@@ -410,6 +410,6 @@ def build_dashboard_view(
         spacing=20,
         scroll=ft.ScrollMode.AUTO,
         expand=True,
-        controls=[kpi_row, breakdown_row, recent_card, dsa_card],
+        controls=[kpi_row, breakdown_row, dsa_card],
     )
 

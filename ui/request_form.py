@@ -72,62 +72,112 @@ def build_request_form_view(
         ),
     )
 
+    def labeled_field(label_text: str, control: ft.Control, expand: bool = False) -> ft.Column:
+        """Render a clean, non-floating label above an input control."""
+        return ft.Column(
+            spacing=4,
+            expand=expand,
+            horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
+            controls=[
+                ft.Text(label_text, size=12, weight=ft.FontWeight.W_600, color=TEXT_PRIMARY),
+                control,
+            ],
+        )
+
     title_field = ft.TextField(
-        label="Request Title *",
         hint_text="e.g., Projector in Classroom 204 shows No Signal",
         value=editing_request.title if is_edit_mode else "",
-        border_radius=10,
-        expand=True,
+        border_radius=8,
+        border_color="#D0D5DD",
+        focused_border_color=PRIMARY_VIOLET,
+        focused_border_width=1.5,
+        bgcolor="#FFFFFF",
+        height=38,
+        text_size=13,
+        content_padding=ft.Padding.symmetric(horizontal=12, vertical=8),
     )
 
     category_dropdown = ft.Dropdown(
-        label="Category *",
         value=editing_request.category if is_edit_mode else VALID_CATEGORIES[0],
         options=[ft.DropdownOption(key=c, text=c) for c in VALID_CATEGORIES],
-        border_radius=10,
+        border_radius=8,
+        border_color="#D0D5DD",
+        focused_border_color=PRIMARY_VIOLET,
+        bgcolor="#FFFFFF",
+        dense=True,
+        menu_height=220,
+        text_size=13,
+        content_padding=ft.Padding.symmetric(horizontal=12, vertical=8),
         expand=True,
     )
 
     priority_dropdown = ft.Dropdown(
-        label="Priority *",
         value=editing_request.priority if is_edit_mode else "Medium",
         options=[ft.DropdownOption(key=p, text=p) for p in VALID_PRIORITIES],
-        border_radius=10,
+        border_radius=8,
+        border_color="#D0D5DD",
+        focused_border_color=PRIMARY_VIOLET,
+        bgcolor="#FFFFFF",
+        dense=True,
+        menu_height=220,
+        text_size=13,
+        content_padding=ft.Padding.symmetric(horizontal=12, vertical=8),
         expand=True,
     )
 
     status_dropdown = ft.Dropdown(
-        label="Status *",
         value=editing_request.status if is_edit_mode else "Open",
         options=[ft.DropdownOption(key=s, text=s) for s in VALID_STATUSES],
-        border_radius=10,
+        border_radius=8,
+        border_color="#D0D5DD",
+        focused_border_color=PRIMARY_VIOLET,
+        bgcolor="#FFFFFF",
+        dense=True,
+        menu_height=220,
+        text_size=13,
+        content_padding=ft.Padding.symmetric(horizontal=12, vertical=8),
         expand=True,
     )
 
     requester_field = ft.TextField(
-        label="Requester Name *",
-        hint_text="e.g., Prof. Ananya Sharma or Student Team",
+        hint_text="e.g., Prof. Ananya Sharma",
         value=editing_request.requester_name if is_edit_mode else "",
-        border_radius=10,
-        expand=True,
+        border_radius=8,
+        border_color="#D0D5DD",
+        focused_border_color=PRIMARY_VIOLET,
+        focused_border_width=1.5,
+        bgcolor="#FFFFFF",
+        height=38,
+        text_size=13,
+        content_padding=ft.Padding.symmetric(horizontal=12, vertical=8),
     )
 
     contact_field = ft.TextField(
-        label="Contact Information (Optional - Demo Only)",
-        hint_text="e.g., demo-lab2@campus.edu or Ext. 204",
+        hint_text="e.g., lab2@campus.edu or Ext. 204",
         value=editing_request.contact_information if is_edit_mode else "",
-        border_radius=10,
-        expand=True,
+        border_radius=8,
+        border_color="#D0D5DD",
+        focused_border_color=PRIMARY_VIOLET,
+        focused_border_width=1.5,
+        bgcolor="#FFFFFF",
+        height=38,
+        text_size=13,
+        content_padding=ft.Padding.symmetric(horizontal=12, vertical=8),
     )
 
     description_field = ft.TextField(
-        label="Detailed Description *",
-        hint_text="Describe the problem, building/room number, and any error details...",
+        hint_text="Include building, room/lab number, and any error details...",
         value=editing_request.description if is_edit_mode else "",
         multiline=True,
-        min_lines=4,
-        max_lines=7,
-        border_radius=10,
+        min_lines=3,
+        max_lines=4,
+        text_size=13,
+        content_padding=ft.Padding.symmetric(horizontal=12, vertical=8),
+        border_radius=8,
+        border_color="#D0D5DD",
+        focused_border_color=PRIMARY_VIOLET,
+        focused_border_width=1.5,
+        bgcolor="#FFFFFF",
     )
 
     def handle_submit(_: ft.ControlEvent) -> None:
@@ -173,8 +223,9 @@ def build_request_form_view(
 
     # Read-only metadata banner showing automatic Request ID & timestamp
     meta_chips = ft.Row(
+        visible=is_edit_mode,
         wrap=True,
-        spacing=12,
+        spacing=10,
         controls=[
             ft.Container(
                 bgcolor=PRIMARY_VIOLET_TINT,
@@ -202,23 +253,31 @@ def build_request_form_view(
     )
 
     form_content = ft.Column(
-        spacing=16,
+        spacing=12,
+        horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
         controls=[
             meta_chips,
             error_banner,
-            title_field,
+            labeled_field("Request Title *", title_field),
             ft.Row(
-                spacing=14,
-                controls=[category_dropdown, priority_dropdown, status_dropdown],
+                spacing=12,
+                controls=[
+                    labeled_field("Category *", category_dropdown, expand=True),
+                    labeled_field("Priority *", priority_dropdown, expand=True),
+                    labeled_field("Status *", status_dropdown, expand=True),
+                ],
             ),
             ft.Row(
-                spacing=14,
-                controls=[requester_field, contact_field],
+                spacing=12,
+                controls=[
+                    labeled_field("Requester Name *", requester_field, expand=True),
+                    labeled_field("Contact Info (Optional)", contact_field, expand=True),
+                ],
             ),
-            description_field,
+            labeled_field("Detailed Description *", description_field),
             ft.Container(
                 border=ft.Border.only(top=ft.BorderSide(1, BORDER_SUBTLE)),
-                padding=ft.Padding.only(top=14),
+                padding=ft.Padding.only(top=12),
                 content=ft.Row(
                     alignment=ft.MainAxisAlignment.END,
                     spacing=12,
@@ -243,12 +302,12 @@ def build_request_form_view(
         ],
     )
 
-    card = build_section_card(
-        title=f"Edit Request {editing_request.formatted_id}"
-        if is_edit_mode and editing_request
-        else "Create New Service Request",
-        subtitle="Fields marked with * are mandatory. All data is validated before saving.",
-        body=form_content,
+    card = ft.Container(
+        bgcolor="#FFFFFF",
+        border=ft.Border.all(1, BORDER_SUBTLE),
+        border_radius=12,
+        padding=ft.Padding.symmetric(horizontal=22, vertical=18),
+        content=form_content,
     )
 
     return ft.Column(

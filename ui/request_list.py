@@ -44,43 +44,77 @@ def build_request_list_view(
         sorting, view details modal, edit action, and delete confirmation dialog.
     """
     search_field = ft.TextField(
-        label="Search by ID, Title, or Requester",
-        hint_text="e.g., REQ-0001 or Projector",
+        hint_text="Search by ID (e.g., 3 or REQ-0003), Title, or Requester",
         prefix_icon=ft.Icons.SEARCH_ROUNDED,
-        border_radius=10,
+        border_radius=8,
+        border_color="#D0D5DD",
+        focused_border_color=PRIMARY_VIOLET,
+        focused_border_width=1.5,
+        bgcolor="#FFFFFF",
+        height=38,
+        text_size=13,
+        content_padding=ft.Padding.symmetric(horizontal=12, vertical=8),
         expand=True,
-        min_width=240,
     )
 
+    def labeled_filter(label_text: str, control: ft.Control) -> ft.Column:
+        """Render a clean label above a filter dropdown."""
+        return ft.Column(
+            spacing=4,
+            expand=True,
+            horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
+            controls=[
+                ft.Text(label_text, size=12, weight=ft.FontWeight.W_600, color=TEXT_PRIMARY),
+                control,
+            ],
+        )
+
     category_filter = ft.Dropdown(
-        label="Category",
         value="All",
         options=[ft.DropdownOption(key="All", text="All Categories")]
         + [ft.DropdownOption(key=c, text=c) for c in VALID_CATEGORIES],
-        border_radius=10,
-        width=190,
+        border_radius=8,
+        border_color="#D0D5DD",
+        focused_border_color=PRIMARY_VIOLET,
+        bgcolor="#FFFFFF",
+        dense=True,
+        menu_height=220,
+        text_size=13,
+        content_padding=ft.Padding.symmetric(horizontal=10, vertical=6),
+        expand=True,
     )
 
     status_filter = ft.Dropdown(
-        label="Status",
         value="All",
         options=[ft.DropdownOption(key="All", text="All Statuses")]
         + [ft.DropdownOption(key=s, text=s) for s in VALID_STATUSES],
-        border_radius=10,
-        width=165,
+        border_radius=8,
+        border_color="#D0D5DD",
+        focused_border_color=PRIMARY_VIOLET,
+        bgcolor="#FFFFFF",
+        dense=True,
+        menu_height=220,
+        text_size=13,
+        content_padding=ft.Padding.symmetric(horizontal=10, vertical=6),
+        expand=True,
     )
 
     priority_filter = ft.Dropdown(
-        label="Priority",
         value="All",
         options=[ft.DropdownOption(key="All", text="All Priorities")]
         + [ft.DropdownOption(key=p, text=p) for p in VALID_PRIORITIES],
-        border_radius=10,
-        width=160,
+        border_radius=8,
+        border_color="#D0D5DD",
+        focused_border_color=PRIMARY_VIOLET,
+        bgcolor="#FFFFFF",
+        dense=True,
+        menu_height=220,
+        text_size=13,
+        content_padding=ft.Padding.symmetric(horizontal=10, vertical=6),
+        expand=True,
     )
 
     sort_dropdown = ft.Dropdown(
-        label="Sort By",
         value="newest",
         options=[
             ft.DropdownOption(key="newest", text="Newest First"),
@@ -88,8 +122,15 @@ def build_request_list_view(
             ft.DropdownOption(key="priority_high", text="Highest Priority"),
             ft.DropdownOption(key="id_asc", text="Request ID (Asc)"),
         ],
-        border_radius=10,
-        width=175,
+        border_radius=8,
+        border_color="#D0D5DD",
+        focused_border_color=PRIMARY_VIOLET,
+        bgcolor="#FFFFFF",
+        dense=True,
+        menu_height=220,
+        text_size=13,
+        content_padding=ft.Padding.symmetric(horizontal=10, vertical=6),
+        expand=True,
     )
 
     result_count_text = ft.Text("", size=12, color=TEXT_MUTED)
@@ -356,10 +397,10 @@ def build_request_list_view(
     sort_dropdown.on_select = lambda _: refresh_table()
 
     filter_bar = ft.Column(
-        spacing=12,
+        spacing=10,
         controls=[
             ft.Row(
-                spacing=12,
+                spacing=10,
                 vertical_alignment=ft.CrossAxisAlignment.CENTER,
                 controls=[
                     search_field,
@@ -378,13 +419,12 @@ def build_request_list_view(
                 ],
             ),
             ft.Row(
-                wrap=True,
-                spacing=12,
+                spacing=10,
                 controls=[
-                    category_filter,
-                    status_filter,
-                    priority_filter,
-                    sort_dropdown,
+                    labeled_filter("Category", category_filter),
+                    labeled_filter("Status", status_filter),
+                    labeled_filter("Priority", priority_filter),
+                    labeled_filter("Sort By", sort_dropdown),
                 ],
             ),
             result_count_text,
@@ -514,17 +554,13 @@ def build_request_list_view(
                 ],
             )
 
-    list_card = build_section_card(
-        title="Service Requests Directory",
-        subtitle="Search, filter, inspect, update, or delete campus helpdesk tickets",
-        trailing=ft.FilledButton(
-            content="+ New Request",
-            bgcolor=PRIMARY_VIOLET,
-            color="#FFFFFF",
-            on_click=lambda _: on_new_request(),
-        ),
-        body=ft.Column(
-            spacing=16,
+    list_card = ft.Container(
+        bgcolor="#FFFFFF",
+        border=ft.Border.all(1, BORDER_SUBTLE),
+        border_radius=12,
+        padding=ft.Padding.symmetric(horizontal=20, vertical=16),
+        content=ft.Column(
+            spacing=12,
             controls=[filter_bar, table_holder],
         ),
     )

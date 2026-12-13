@@ -143,42 +143,39 @@ def build_stat_card(
     return ft.Container(
         bgcolor=BG_CARD,
         border=ft.Border.all(1, BORDER_SUBTLE),
-        border_radius=14,
-        padding=18,
+        border_radius=8,
+        padding=ft.Padding.symmetric(horizontal=10, vertical=8),
         expand=True,
-        min_width=185,
-        content=ft.Column(
-            spacing=10,
+        min_width=130,
+        content=ft.Row(
+            alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
+            vertical_alignment=ft.CrossAxisAlignment.CENTER,
             controls=[
                 ft.Row(
-                    alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
+                    spacing=8,
+                    vertical_alignment=ft.CrossAxisAlignment.CENTER,
                     controls=[
-                        ft.Text(
-                            title,
-                            size=13,
-                            weight=ft.FontWeight.W_600,
-                            color=TEXT_MUTED,
-                        ),
                         ft.Container(
-                            width=38,
-                            height=38,
-                            border_radius=10,
+                            width=26,
+                            height=26,
+                            border_radius=6,
                             bgcolor=bg_tint,
                             alignment=ft.Alignment.CENTER,
-                            content=ft.Icon(icon, color=accent_color, size=20),
+                            content=ft.Icon(icon, color=accent_color, size=15),
+                        ),
+                        ft.Text(
+                            title,
+                            size=12,
+                            weight=ft.FontWeight.W_600,
+                            color=TEXT_MUTED,
                         ),
                     ],
                 ),
                 ft.Text(
                     str(value),
-                    size=28,
+                    size=18,
                     weight=ft.FontWeight.BOLD,
                     color=TEXT_PRIMARY,
-                ),
-                ft.Text(
-                    subtitle,
-                    size=12,
-                    color=TEXT_MUTED,
                 ),
             ],
         ),
@@ -242,15 +239,15 @@ def build_summary_bar_row(
     ratio = (count / total) if total > 0 else 0.0
     percent_text = f"{int(round(ratio * 100))}%"
     return ft.Column(
-        spacing=4,
+        spacing=3,
         controls=[
             ft.Row(
                 alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
                 controls=[
-                    ft.Text(label, size=13, weight=ft.FontWeight.W_500, color=TEXT_PRIMARY),
+                    ft.Text(label, size=12, weight=ft.FontWeight.W_500, color=TEXT_PRIMARY),
                     ft.Text(
                         f"{count} ({percent_text})",
-                        size=12,
+                        size=11,
                         weight=ft.FontWeight.W_600,
                         color=TEXT_MUTED,
                     ),
@@ -261,7 +258,7 @@ def build_summary_bar_row(
                 color=bar_color,
                 bgcolor="#F1F5F9",
                 border_radius=6,
-                height=8,
+                height=6,
             ),
         ],
     )
